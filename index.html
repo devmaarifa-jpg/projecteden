@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo/eden-logo.png" />
+    <link rel="apple-touch-icon" href="/logo/eden-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#123524" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('eden-theme');
+          if (theme === 'light') {
+            document.documentElement.classList.add('light');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Primary SEO -->
+    <title>Project Eden | Landscape Architecture Studio, Nairobi Kenya</title>
+    <meta name="description" content="Project Eden is a Nairobi-based landscape architecture studio designing ecologically intelligent gardens, estates, and master plans across East Africa." />
+    <meta name="keywords" content="landscape architecture Kenya, garden design Nairobi, landscape design East Africa, master planning, ecological restoration, Project Eden" />
+    <meta name="author" content="Project Eden" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://projecteden.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Project Eden" />
+    <meta property="og:title" content="Project Eden | Landscape Architecture Studio, Nairobi Kenya" />
+    <meta property="og:description" content="Ecologically intelligent landscape architecture — gardens, estates, and master plans designed across East Africa." />
+    <meta property="og:url" content="https://projecteden.com/" />
+    <meta property="og:image" content="https://projecteden.com/logo/eden-logo.png" />
+    <meta property="og:locale" content="en_KE" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Project Eden | Landscape Architecture Studio, Nairobi Kenya" />
+    <meta name="twitter:description" content="Ecologically intelligent landscape architecture — gardens, estates, and master plans designed across East Africa." />
+    <meta name="twitter:image" content="https://projecteden.com/logo/eden-logo.png" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Project Eden",
+      "image": "https://projecteden.com/logo/eden-logo.png",
+      "url": "https://projecteden.com/",
+      "telephone": "+254715228378",
+      "email": "projectedenke@outlook.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nairobi",
+        "addressCountry": "KE"
+      },
+      "areaServed": "Kenya",
+      "description": "Nairobi-based landscape architecture studio designing ecologically intelligent gardens, estates, and master plans across East Africa."
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

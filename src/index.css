@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces - deep forest black (dark theme, default) */
+    --bg:        #02110C;
+    --bg-alt:    #061A11;
+    --surface:   #0C2118; /* Slightly lifted panel tone for cards over the deep bg */
+    --dark:      #010805; /* Fixed scrim tone for photo overlays - stays dark in both themes */
+
+    /* Text - cream on dark */
+    --ink:       #F3EEDF;
+    --ink-mid:   #C9C0A9;
+    --ink-muted: #93AA9C; /* Readable sage-grey, legible on dark surfaces */
+
+    /* Lines */
+    --rule:      rgba(243,238,223,0.12);
+    --rule-dk:   rgba(243,238,223,0.16);
+
+    /* Brand - primary forest green */
+    --forest:    #DAC9A0; /* Cream-beige highlight accent, used for links/labels/icons */
+    --forest-dk: #0F2A1D; /* Deep panel / footer background - stays dark in both themes */
+    --forest-lt: #EFE6CF; /* Pale cream tint, for text set on dark surfaces (footer, photo overlays) */
+
+    /* Buttons - primary green */
+    --maroon:      #1A422F;
+    --maroon-dark: #123122;
+
+    /* Accents */
+    --terra:     #DAC9A0;
+    --gold:      #DAC9A0;
+    --gold-fixed: #DAC9A0; /* Fixed cream, for headline text set over photo scrims - never themed */
+
+    /* Explicit brand tokens */
+    --primary:   #1A422F;
+    --primary-dk: #123122;
+    --cream:     #DAC9A0;
+    --cream-dk:  #C8B583;
+
+    /* Text-on-accent-fill: used where a control fills with --forest as its background */
+    --on-forest: #010805;
+  }
+
+  :root.light {
+    /* Surfaces - warm parchment light theme */
+    --bg:        #F7F3E9;
+    --bg-alt:    #EFE8D8;
+    --surface:   #FFFFFF;
+
+    /* Text - dark ink on light */
+    --ink:       #16211A;
+    --ink-mid:   #3E4A42;
+    --ink-muted: #5C6B62;
+
+    /* Lines */
+    --rule:      rgba(22,33,26,0.12);
+    --rule-dk:   rgba(22,33,26,0.18);
+
+    /* Brand accent flips to deep forest green for contrast on light surfaces */
+    --forest:    #1A422F;
+    --terra:     #1A422F;
+    --gold:      #1A422F;
+    --cream:     #1A422F;
+    --cream-dk:  #123122;
+
+    /* Text set on a --forest-filled control needs to be light in this theme */
+    --on-forest: #F7F3E9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: var(--forest);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+
+  /* ── Layout ──────────────────────────── */
+
+  .wrap {
+    @apply max-w-[88rem] mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  .section {
+    @apply py-24 md:py-36;
+  }
+
+  /* ── Typography ──────────────────────── */
+
+  .label {
+    font-family: 'Inter', sans-serif;
+    @apply text-[10px] font-semibold tracking-[0.18em] uppercase;
+    color: var(--ink-muted);
+  }
+
+  .label-accent {
+    font-family: 'Inter', sans-serif;
+    @apply text-[10px] font-semibold tracking-[0.18em] uppercase;
+    color: var(--forest);
+  }
+
+  .display {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .display-sm {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 5.5rem);
+    line-height: 0.92;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+
+  .heading {
+    font-family: 'Inter', sans-serif;
+    @apply text-3xl md:text-5xl font-light leading-[1.05];
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Buttons (Maarifa-inspired) ─────── */
+
+  .btn {
+    @apply inline-flex items-center gap-2.5 px-7 py-3;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    min-height: 44px;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 1px 2px rgba(16,25,19,0.04);
+  }
+
+  .btn-solid {
+    @apply btn;
+    background: var(--maroon);
+    color: #fff;
+    border: 1px solid var(--maroon);
+  }
+  .btn-solid:hover {
+    background: var(--maroon-dark);
+    border-color: var(--maroon-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(124,34,51,0.25);
+  }
+
+  .btn-outline {
+    @apply btn;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+  }
+  .btn-outline:hover {
+    background: var(--forest);
+    color: var(--on-forest);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(26,66,47,0.25);
+  }
+
+  .btn-white {
+    @apply btn;
+    background: #fff;
+    color: var(--primary);
+    border: 1px solid #fff;
+  }
+  .btn-white:hover {
+    background: var(--surface);
+    border-color: var(--surface);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  }
+
+  .btn-ghost-white {
+    @apply btn;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+  }
+  .btn-ghost-white:hover {
+    background: #fff;
+    color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  }
+
+  /* ── Cards & Panels (Rolixy-inspired) ─ */
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 1.25rem;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 32px rgba(16,60,40,0.08);
+  }
+
+  .project-card {
+    @apply relative overflow-hidden cursor-pointer;
+    border-radius: 1.5rem;
+  }
+
+
+  /* ── Marquee ─────────────────────────── */
+
+  .ticker-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    align-items: center;
+    animation: marquee 48s linear infinite;
+    will-change: transform;
+  }
+
+  .ticker-inner:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface); border-radius: 999px; }
+
+/* ── Hero entrance animations ─────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(1.4rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim { opacity: 0; animation: fadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.anim-1 { animation-delay: 0.1s; }
+.anim-2 { animation-delay: 0.25s; }
+.anim-3 { animation-delay: 0.42s; }
+.anim-4 { animation-delay: 0.58s; }
+.anim-5 { animation-delay: 0.72s; }
+
+/* ── Marquee keyframe ─────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Ambient wave drift (background vectors) ─ */
+@keyframes waveDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(-2%, 1.5%) scale(1.02); }
+}
+
+.wave-drift {
+  animation: waveDrift 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-drift { animation: none; }
+}
+
+/* ── Image hover zoom ─────────────────────── */
+.img-hover {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  transition: box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-hover:hover {
+  box-shadow: 0 20px 40px rgba(16,60,40,0.12);
+}
+.img-hover img {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-hover:hover img {
+  transform: scale(1.06);
+}
+
+
